@@ -221,7 +221,7 @@ nav a, button, .tombol, .pintas a, .cek input { transition: color .2s, backgroun
       <div class="dua"><div id="utama"></div><div class="kotak" id="malam"></div></div>
       <div id="susul"></div>
       <h2>LMS dan GDrive tugas</h2><div class="pintas" id="pintas"></div>
-      <p class="kaki pudar">Dibuat mahasiswa, bukan halaman resmi kampus. Data dari jadwal prodi dan grup kelas sampai 28 Desember 2026 pukul 20.59. Tugas baru belum masuk sendiri ke sini.</p>
+      <p class="kaki pudar">Dibuat mahasiswa, bukan halaman resmi kampus. Data dari jadwal prodi dan grup kelas sampai 30 Desember 2026 pukul 18.36. Tugas baru belum masuk sendiri ke sini.</p>
     </section>
     <section id="v-tugas" hidden>
       <div class="kepala"><h1>Tugas</h1><div class="pilih" id="saring" role="group" aria-label="Saring tugas"></div></div>
@@ -266,6 +266,7 @@ const PDF = 'Foto semuanya, gabungkan jadi satu PDF.';
 const TUGAS = [
   { id:'uts-pbd', b:'2026-12-26', j:'UTS', m:'pbd', n:'UTS Bu Henny: Pengantar Pemasaran Digital', tgl:'2026-12-29T15:00', g:D+'1q1oRriBAwZVdHEF5_jWAjq8FVssxdIfs', c:TULIS, l:['Isi pilihan ganda, lalu tulis tangan 5 esai dengan bahasa sendiri.',PDF,'Unggah sebelum pukul 15.00 ke folder Lembar Jawaban UTS Pengantar Bisnis Digital.'] },
   { id:'uts-pk', b:'2026-12-26', j:'UTS', m:'pk', n:'UTS Bu Henny: Perilaku Konsumen', tgl:'2026-12-29T15:00', g:D+'1pZV5VzUU3Z1x7fuTlXWjrHk49QIDDEVP', c:TULIS, l:['Isi 20 pilihan ganda, lalu tulis tangan 5 esai dengan bahasa sendiri.',PDF,'Unggah sebelum pukul 15.00 ke folder Pengumpulan UTS semester 1 Perilaku Konsumen.'] },
+  { id:'uts-ilkom', b:'2026-12-30', j:'UTS', m:'ilkom', n:'Latihan UTS online Pak Yusep', ket:'dibagikan 30 Des', g:'https://probisdi.netlify.app/', tombol:'Buka web latihan', c:['Kerjakan di web','desktop-tower'], l:['Pilih kelas sore, bukan reguler, lalu pilih nama sendiri. Kalau belum ada, pilih tambah mahasiswa baru.','Klik Login dan Mulai Ujian CBT, lalu isi pilihan ganda dan esai di web itu.','Kerjakan sekali jalan. Ada yang jawabannya hilang karena halamannya tertutup.'] },
   { id:'nu-1', b:'2026-12-21', j:'Kelompok', m:'nu', n:'Makalah dan PPT bahan kajian kelompok', tgl:'2026-12-30T23:59', c:DUA, l:['Lengkapi nama dan NIM semua anggota di sampul.','Buat folder kelompok, unggah makalah dan PPT.','Siapkan PPT untuk tampil. Tanggalnya belum diumumkan.'] },
   { id:'uts-mnj', b:'2026-12-28', j:'UTS', m:'mnj', n:'UTS studi kasus PT Wow Juara', tgl:'2027-01-02T23:59', c:KIRIM, l:['Jawab sesuai modul dengan kata sendiri, diketik, cantumkan nama lengkap dan NIM.','Simpan sebagai PDF atau Word.','Unggah ke GDrive.'] },
   { id:'mnj-modul1', b:'2026-12-09', j:'Kelompok', m:'mnj', n:'Unggah makalah dan PPT modul kelompok', ket:'link dibagikan 27 Des', c:KIRIM, l:['Untuk kelompok yang sudah presentasi.','Unggah makalah dan PPT modul kelompok ke GDrive.'] },
@@ -285,8 +286,8 @@ const TUGAS = [
 const MINGGUAN = { 0:[['19.00–20.30','mtk'],['20.30–22.00','ilkom']], 1:[['19.00–20.30','pbd'],['20.30–22.00','mnj']], 3:[['19.00–20.30','akun'],['20.30–22.00','pk']], 4:[['19.00–20.00','pai'],['20.00–21.00','pan'],['21.00–22.00','nu']] };
 const SENIN = ['2026-12-07','2026-12-14','2026-12-21','2026-12-28','2027-01-04','2027-01-11','2027-01-18','2027-01-25'];
 const MERAH = 'Tanggal merah. Tunggu kabar dosen soal kuliahnya.';
-const CATATAN = { '2027-01-01':MERAH, '2027-01-05':MERAH, '2026-12-28':'UTS Matematika pindah ke Rabu, 30 Des.' };
-const KHUSUS = { '2026-12-30':[['Jam belum diumumkan','mtk','UTS Matematika Bisnis']] };
+const CATATAN = { '2027-01-01':MERAH, '2027-01-05':MERAH, '2026-12-30':'UTS Matematika lewat Zoom, waktunya 1,5 jam. Kamera wajib menyala.', '2026-12-28':'UTS Matematika pindah ke Rabu, 30 Des.' };
+const KHUSUS = { '2026-12-30':[['19.30–21.00','mtk','UTS Matematika Bisnis']] };
 // Yang benar-benar terjadi menurut grup WhatsApp; menggantikan jadwal mingguan pada tanggal itu. [jam, matkul, nama, status, catatan]
 const RIWAYAT = {
   '2026-12-07':[['19.00–20.30','mtk',0,'ada','Hari pertama kuliah.'],['20.30–22.00','ilkom',0,'ada','']],
@@ -305,16 +306,18 @@ const RIWAYAT = {
   '2026-12-24':[['19.00–20.30','akun',0,'ada',''],['20.30–22.00','pk',0,'ada','']],
   '2026-12-25':[['19.00–20.00','pai',0,'geser','Dosen di luar kota. Tanggal pengganti belum ada.'],['20.00–21.00','pan',0,'geser','Dosen di luar kota. Tanggal pengganti belum ada.'],['21.00–22.00','nu',0,'?','Rencananya maju ke jam pertama.']],
   '2026-12-26':[['08.00','pbd',0,'ganti','Kelas singkat Sabtu pagi, lalu soal UTS dibagikan.']],
-  '2026-12-28':[['19.00–20.30','mtk',0,'geser','Diundur ke Rabu, 30 Des.'],['20.30–22.00','ilkom']],
+  '2026-12-28':[['19.00–20.30','mtk',0,'geser','Diundur ke Rabu, 30 Des.'],['20.30–22.00','ilkom',0,'?','']],
+  '2026-12-29':[['19.00–20.30','pbd',0,'?','UTS dikumpulkan pukul 15.00.'],['20.30–22.00','mnj',0,'ada','Rencananya Kelompok 4 dan 5 presentasi.']],
 };
 const STATUS = { ada:'Terlaksana', ganti:'Kelas pengganti', geser:'Diundur', libur:'Ditiadakan', '?':'Tidak ada catatan di grup' };
 const batal = s => s === 'geser' || s === 'libur';
 const UJIAN = { // [matkul, tanggal, keterangan]
-  UTS: [['ilkom','2026-12-28','Soal belum dibagikan'],['pbd','2026-12-29','Kumpul pukul 15.00, dikerjakan di rumah'],['pk','2026-12-29','Kumpul pukul 15.00, dikerjakan di rumah'],['mtk','2026-12-30','Diundur dari 28 Des, soal belum dibagikan'],['akun','2026-12-31','Soal belum dibagikan'],['pai','2027-01-01','Tanggal merah, tunggu kabar dosen'],['pan','2027-01-01','Tanggal merah, tunggu kabar dosen'],['nu','2027-01-01','Tanggal merah, tunggu kabar dosen'],['mnj','2027-01-02','Batas terakhir kumpul, dikerjakan di rumah']],
+  UTS: [['pbd','2026-12-29','Kumpul pukul 15.00, dikerjakan di rumah'],['pk','2026-12-29','Kumpul pukul 15.00, dikerjakan di rumah'],['mtk','2026-12-30','Pukul 19.30 lewat Zoom, 1,5 jam, kamera wajib menyala'],['ilkom','2026-12-30','Latihan UTS online dibagikan, batas waktu belum disebut'],['akun','2026-12-31','Soal belum dibagikan'],['pai','2027-01-01','Google Form, dibagikan setelah kuliah. Tanggal merah, tunggu kabar dosen'],['pan','2027-01-01','Soal belum dibagikan, materi Bab 1–6 ada di grup kelas'],['nu','2027-01-01','Tanggal merah, tunggu kabar dosen'],['mnj','2027-01-02','Batas terakhir kumpul, dikerjakan di rumah']],
   UAS: [['mtk','2027-01-25'],['ilkom','2027-01-25'],['pbd','2027-01-26'],['mnj','2027-01-26'],['akun','2027-01-28'],['pk','2027-01-28'],['pai','2027-01-29'],['pan','2027-01-29'],['nu','2027-01-29']].map(u => [...u, 'Jadwal resmi prodi']),
 };
 const PRESENTASI = [
   ['mnj','Selasa, 20.30',[['15 Des','Kelompok 1'],['22 Des','Kelompok 2 dan 3'],['29 Des','Kelompok 4 dan 5'],['Belum ada','Kelompok 6 dan seterusnya']]],
+  ['pai','Jumat, 19.00',[['Pertama','Kelompok 7: Konsep Ketuhanan dalam Islam. Rencananya 1 Jan, tetapi hari itu tanggal merah.'],['Lalu','Kelompok 6, kemudian kelompok lain berurutan']]],
   ['nu','Jumat, 21.00',[['Belum ada','Belum diumumkan. Menurut RPS dinilai lewat diskusi dan presentasi.']]],
   ['pbd','Selasa, 19.00',[['22 Des','Kelompok 5 dan 6'],['Belum ada','Kelompok berikutnya']]],
   ['pk','Kamis, 20.30',[['Belum ada','Belum diumumkan']]],
@@ -380,7 +383,7 @@ function barisTugas(t) {
   return `<li class="tugas ${t.m} ${c}" style="--vt:b-${t.id}"><label class="cek"><input type="checkbox" id="c-${t.id}" data-id="${t.id}" ${selesai[t.id] ? 'checked' : ''} aria-label="Sudah terkumpul: ${t.n}, ${MK[t.m].p}"></label>
     <details id="t-${t.id}" ${buka.has(t.id) ? 'open' : ''}><summary>${ubin(t.m)}<span class="nama"><b>${t.n}</b><small class="pudar">${MK[t.m].p}, ${t.j === 'UTS' ? 'UTS' : t.j.toLowerCase()}</small>${t.siap && !selesai[t.id] ? `<br><span class="siap">${ikon('upload-simple')}${t.siap === 1 ? 'File siap, tinggal unggah' : t.siap}</span>` : ''}</span>
     <span class="kapan">${t.tgl ? tglPendek(t.tgl) : 'Tanpa tenggat'}<small>${selesai[t.id] ? 'terkumpul' : t.tgl ? (lewat(t) ? 'terlewat' : dekat(t.tgl) + jam(t)) : t.ket}</small></span>${ikon('caret-down')}</summary>
-    <div class="cara"><h3>${ikon(t.c[1])}${t.c[0]}</h3><ol>${t.l.map(x => `<li>${x}</li>`).join('')}</ol>${t.tanpaLink ? '' : `<a class="tombol" href="${t.g || MK[t.m].g}" ${luar}>${t.g ? 'Buka folder kumpul' : 'Buka GDrive'} ${ikon('arrow-square-out')}</a>`}</div></details></li>`;
+    <div class="cara"><h3>${ikon(t.c[1])}${t.c[0]}</h3><ol>${t.l.map(x => `<li>${x}</li>`).join('')}</ol>${t.tanpaLink ? '' : `<a class="tombol" href="${t.g || MK[t.m].g}" ${luar}>${t.tombol || (t.g ? 'Buka folder kumpul' : 'Buka GDrive')} ${ikon('arrow-square-out')}</a>`}</div></details></li>`;
 }
 function gambarTugas() {
   $('saring').innerHTML = ['Semua','Mandiri','Kelompok','UTS'].map(s => `<button type="button" data-s="${s}" aria-pressed="${s === saring}">${s} ${TUGAS.filter(t => !selesai[t.id] && (s === 'Semua' || t.j === s)).length}</button>`).join('');
