@@ -221,7 +221,7 @@ nav a, button, .tombol, .pintas a, .cek input { transition: color .2s, backgroun
       <div class="dua"><div id="utama"></div><div class="kotak" id="malam"></div></div>
       <div id="susul"></div>
       <h2>LMS dan GDrive tugas</h2><div class="pintas" id="pintas"></div>
-      <p class="kaki pudar">Dibuat mahasiswa, bukan halaman resmi kampus. Data dari jadwal prodi dan grup kelas sampai 31 Desember 2026 pukul 17.01. Tugas baru belum masuk sendiri ke sini.</p>
+      <p class="kaki pudar">Dibuat mahasiswa, bukan halaman resmi kampus. Data dari jadwal prodi dan grup kelas sampai 31 Desember 2026 pukul 20.30. Tugas baru belum masuk sendiri ke sini.</p>
     </section>
     <section id="v-tugas" hidden>
       <div class="kepala"><h1>Tugas</h1><div class="pilih" id="saring" role="group" aria-label="Saring tugas"></div></div>
@@ -266,6 +266,7 @@ const PDF = 'Foto semuanya, gabungkan jadi satu PDF.';
 const TUGAS = [
   { id:'uts-pbd', b:'2026-12-26', j:'UTS', m:'pbd', n:'UTS Bu Henny: Pengantar Pemasaran Digital', tgl:'2026-12-29T15:00', g:D+'1q1oRriBAwZVdHEF5_jWAjq8FVssxdIfs', c:TULIS, l:['Isi pilihan ganda, lalu tulis tangan 5 esai dengan bahasa sendiri.',PDF,'Unggah sebelum pukul 15.00 ke folder Lembar Jawaban UTS Pengantar Bisnis Digital.'] },
   { id:'uts-pk', b:'2026-12-26', j:'UTS', m:'pk', n:'UTS Bu Henny: Perilaku Konsumen', tgl:'2026-12-29T15:00', g:D+'1pZV5VzUU3Z1x7fuTlXWjrHk49QIDDEVP', c:TULIS, l:['Isi 20 pilihan ganda, lalu tulis tangan 5 esai dengan bahasa sendiri.',PDF,'Unggah sebelum pukul 15.00 ke folder Pengumpulan UTS semester 1 Perilaku Konsumen.'] },
+  { id:'uts-akun', b:'2026-12-31', j:'UTS', m:'akun', n:'UTS Bu Yeni: pilihan ganda di Google Form', tgl:'2026-12-31T23:59', g:'https://forms.gle/CZkSWexA2XnEc8rW6', tombol:'Buka Google Form', c:['Isi Google Form','calculator'], l:['Buka Google Form, lalu isi identitas dan semua soal. Semuanya pilihan ganda.','Periksa lagi sebelum menekan Kirim, karena ada yang tidak sengaja terkirim saat salah klik.','Kirim paling lambat 31 Desember pukul 23.59.'] },
   { id:'uts-mtk', b:'2026-12-30', j:'UTS', m:'mtk', n:'UTS Pak Nanang: 8 soal deret aritmatika', tgl:'2026-12-31T23:59', c:TULIS, l:['Kerjakan 8 soal dengan tulis tangan, jangan memakai jawaban GPT. File soalnya ada di grup kelas.','Semua hitungan memakai rumus deret aritmatika.','Unggah ke folder UTS di GDrive Matematika, paling lambat 31 Desember pukul 24.00.'] },
   { id:'uts-ilkom', b:'2026-12-30', j:'UTS', m:'ilkom', n:'Latihan UTS online Pak Yusep', tgl:'2027-01-02T23:59', g:'https://probisdi.netlify.app/', tombol:'Buka web latihan', c:['Kerjakan di web','desktop-tower'], l:['Pilih kelas sore, bukan reguler, lalu pilih nama sendiri. Kalau belum ada, pilih tambah mahasiswa baru.','Klik Login dan Mulai Ujian CBT, lalu isi pilihan ganda dan esai di web itu.','Waktunya sekitar 60 menit. Kerjakan sekali jalan, karena ada yang jawabannya hilang saat halamannya tertutup.','Isi juga soal esainya. Nilai masuk sendiri ke data dosen.'] },
   { id:'nu-1', b:'2026-12-21', j:'Kelompok', m:'nu', n:'Makalah dan PPT bahan kajian kelompok', tgl:'2026-12-30T23:59', c:DUA, l:['Lengkapi nama dan NIM semua anggota di sampul.','Buat folder kelompok, unggah makalah dan PPT.','Siapkan PPT untuk tampil. Tanggalnya belum diumumkan.'] },
@@ -287,7 +288,7 @@ const TUGAS = [
 const MINGGUAN = { 0:[['19.00–20.30','mtk'],['20.30–22.00','ilkom']], 1:[['19.00–20.30','pbd'],['20.30–22.00','mnj']], 3:[['19.00–20.30','akun'],['20.30–22.00','pk']], 4:[['19.00–20.00','pai'],['20.00–21.00','pan'],['21.00–22.00','nu']] };
 const SENIN = ['2026-12-07','2026-12-14','2026-12-21','2026-12-28','2027-01-04','2027-01-11','2027-01-18','2027-01-25'];
 const MERAH = 'Tanggal merah. Tunggu kabar dosen soal kuliahnya.';
-const CATATAN = { '2027-01-01':MERAH, '2027-01-05':MERAH, '2026-12-30':'UTS Matematika tidak jadi lewat Zoom. Dikerjakan di rumah, kumpul paling lambat 31 Des pukul 24.00.', '2026-12-28':'UTS Matematika pindah ke Rabu, 30 Des.' };
+const CATATAN = { '2026-12-31':'UTS Akuntansi lewat Google Form, paling lambat pukul 23.59.', '2027-01-01':MERAH, '2027-01-05':MERAH, '2026-12-30':'UTS Matematika tidak jadi lewat Zoom. Dikerjakan di rumah, kumpul paling lambat 31 Des pukul 24.00.', '2026-12-28':'UTS Matematika pindah ke Rabu, 30 Des.' };
 const KHUSUS = {};
 // Yang benar-benar terjadi menurut grup WhatsApp; menggantikan jadwal mingguan pada tanggal itu. [jam, matkul, nama, status, catatan]
 const RIWAYAT = {
@@ -313,7 +314,7 @@ const RIWAYAT = {
 const STATUS = { ada:'Terlaksana', ganti:'Kelas pengganti', geser:'Diundur', libur:'Ditiadakan', '?':'Tidak ada catatan di grup' };
 const batal = s => s === 'geser' || s === 'libur';
 const UJIAN = { // [matkul, tanggal, keterangan]
-  UTS: [['pbd','2026-12-29','Kumpul pukul 15.00, dikerjakan di rumah'],['pk','2026-12-29','Kumpul pukul 15.00, dikerjakan di rumah'],['mtk','2026-12-31','Batas kumpul pukul 24.00, tulis tangan di rumah'],['akun','2026-12-31','Soal belum dibagikan'],['pai','2027-01-01','Google Form, dibagikan setelah kuliah. Tanggal merah, tunggu kabar dosen'],['pan','2027-01-01','Soal belum dibagikan, materi Bab 1–6 ada di grup kelas'],['nu','2027-01-01','Tanggal merah, tunggu kabar dosen'],['ilkom','2027-01-02','Batas terakhir, dikerjakan di web Pak Yusep'],['mnj','2027-01-02','Batas terakhir kumpul, dikerjakan di rumah']],
+  UTS: [['pbd','2026-12-29','Kumpul pukul 15.00, dikerjakan di rumah'],['pk','2026-12-29','Kumpul pukul 15.00, dikerjakan di rumah'],['mtk','2026-12-31','Batas kumpul pukul 24.00, tulis tangan di rumah'],['akun','2026-12-31','Batas pukul 23.59, pilihan ganda di Google Form'],['pai','2027-01-01','Google Form, dibagikan setelah kuliah. Tanggal merah, tunggu kabar dosen'],['pan','2027-01-01','Soal belum dibagikan, materi Bab 1–6 ada di grup kelas'],['nu','2027-01-01','Tanggal merah, tunggu kabar dosen'],['ilkom','2027-01-02','Batas terakhir, dikerjakan di web Pak Yusep'],['mnj','2027-01-02','Batas terakhir kumpul, dikerjakan di rumah']],
   UAS: [['mtk','2027-01-25'],['ilkom','2027-01-25'],['pbd','2027-01-26'],['mnj','2027-01-26'],['akun','2027-01-28'],['pk','2027-01-28'],['pai','2027-01-29'],['pan','2027-01-29'],['nu','2027-01-29']].map(u => [...u, 'Jadwal resmi prodi']),
 };
 const PRESENTASI = [
